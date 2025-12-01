@@ -1,0 +1,675 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>True Meter — Professional Navigation</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="calculator.css">
+    <link rel="stylesheet" href="government-rates.css">
+</head>
+<body>
+    <div class="scroll-progress" id="scrollProgress"></div>
+
+    <div class="nav-wrap" id="navWrap" role="navigation" aria-label="Main Navigation">
+        <nav class="nav">
+            <a class="brand" id="brandBtn" href="#home" aria-label="True Meter Home">
+                <div class="logo">TM</div>
+                <h3>True Meter</h3>
+            </a>
+
+            <div class="nav-links" id="navLinks">
+                <div class="nav-highlight" id="navHighlight"></div>
+
+                <div class="nav-item" tabindex="0" role="button" data-target="home"><span class="label">HOME</span></div>
+
+                <div class="nav-item has-dropdown" id="autoMeter" tabindex="0" aria-haspopup="true" aria-expanded="false">
+                    <span class="label">METER FARE ▾</span>
+
+                    <div class="mega-menu-container">
+                        <div class="mega-menu" role="menu" aria-label="Meter Fare Mega Menu">
+                            <div class="mega-menu-grid">
+                                <div class="mega-menu-item" role="menuitem" data-target="govRates">
+                                    <div class="title">Government Rates</div>
+                                </div>
+                                <div class="mega-menu-item" role="menuitem" data-target="calcFare">
+                                    <div class="title">Fare Calculator</div>
+                                </div>
+                                <div class="mega-menu-item" role="menuitem" data-target="whyChoose">
+                                    <div class="title">Why True Meter?</div>
+                                </div>
+                                <div class="mega-menu-item" role="menuitem" data-target="howWorks">
+                                    <div class="title">How It Works</div>
+                                </div>
+                                <div class="mega-menu-item" role="menuitem" data-target="safetyTips">
+                                    <div class="title">Safety Tips</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="nav-item" tabindex="0" role="button" data-target="about"><span class="label">ABOUT</span></div>
+            </div>
+
+            <div class="nav-actions">
+                <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark/light mode">
+                    <i class="fas fa-sun"></i>
+                    <i class="fas fa-moon"></i>
+                </button>
+                
+                <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false"><span class="bar"></span></button>
+            </div>
+        </nav>
+    </div>
+
+    <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+        <div class="mobile-list">
+            <div class="mobile-item" data-target="home"><div class="label">HOME</div></div>
+            <div class="mobile-item" id="mobileAutoToggle" aria-expanded="false"><div class="label">METER FARE</div><div class="chev">▾</div></div>
+            <div id="mobileAutoSub" class="mobile-sub" aria-hidden="true">
+                <a data-target="govRates">Government Rates</a>
+                <a data-target="calcFare">Fare Calculator</a>
+                <a data-target="whyChoose">Why True Meter?</a>
+                <a data-target="howWorks">How It Works</a>
+                <a data-target="safetyTips">Safety Tips</a>
+            </div>
+            <div class="mobile-item" data-target="about"><div class="label">ABOUT</div></div>
+        </div>
+    </div>
+
+    <main>
+        <section id="home" class="demo slide-in">
+            <h2 class="section-title">HOME</h2>
+            <p class="muted">Hover over "METER FARE" to see the unified horizontal mega menu. All five items are displayed together in a clean grid layout.</p>
+            <p class="muted">Try the theme toggle button in the top right corner to switch between dark and light modes.</p>
+        </section>
+<section id="govRates" class="demo slide-in">
+    <h2 class="section-title">Government Approved Rates</h2>
+    <p class="muted">Official fare tables and regulations based on current government pricing.</p>
+    
+    <!-- GOVERNMENT RATES CONTENT -->
+    <div class="government-rates-container">
+        <!-- Animated Header -->
+        <div class="rates-header animated-header">
+            <div class="header-content">
+                <h1 class="title-animation">🏛️ Government Approved Transport Rates</h1>
+                <p class="lead">Real-time fare structures based on official government notifications</p>
+                
+                <!-- Last Updated with Animation -->
+                <div class="last-updated pulse-animation" id="lastUpdated">
+                    <i class="fas fa-sync-alt spin-icon"></i>
+                    <span>Live Updates: <span id="updateDate">Loading...</span></span>
+                </div>
+            </div>
+            
+            <!-- Real-time Stats -->
+            <div class="stats-grid">
+                <div class="stat-card fade-in" style="animation-delay: 0.1s">
+                    <div class="stat-icon">📍</div>
+                    <div class="stat-info">
+                        <div class="stat-value" id="cityCount">7</div>
+                        <div class="stat-label">Cities Covered</div>
+                    </div>
+                </div>
+                <div class="stat-card fade-in" style="animation-delay: 0.2s">
+                    <div class="stat-icon">🚗</div>
+                    <div class="stat-info">
+                        <div class="stat-value" id="vehicleCount">4</div>
+                        <div class="stat-label">Vehicle Types</div>
+                    </div>
+                </div>
+                <div class="stat-card fade-in" style="animation-delay: 0.3s">
+                    <div class="stat-icon">⏱️</div>
+                    <div class="stat-info">
+                        <div class="stat-value" id="updateFrequency">30s</div>
+                        <div class="stat-label">Update Frequency</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dynamic Controls with Animation -->
+        <div class="rates-controls slide-up-animation">
+            <div class="location-selector">
+                <label for="citySelect">
+                    <i class="fas fa-city"></i> Select City:
+                </label>
+                <div class="select-wrapper">
+                    <select id="citySelect" class="city-dropdown">
+                        <option value="mumbai">📍 Mumbai</option>
+                        <option value="delhi">📍 Delhi</option>
+                        <option value="bangalore">📍 Bangalore</option>
+                        <option value="chennai">📍 Chennai</option>
+                        <option value="kolkata">📍 Kolkata</option>
+                        <option value="hyderabad">📍 Hyderabad</option>
+                        <option value="pune">📍 Pune</option>
+                    </select>
+                    <i class="fas fa-chevron-down select-arrow"></i>
+                </div>
+                <button class="refresh-btn" id="refreshBtn" title="Refresh Data">
+                    <i class="fas fa-redo"></i>
+                </button>
+            </div>
+            
+            <!-- Real-time Fuel Prices with Live Updates -->
+            <div class="fuel-prices-display">
+                <div class="fuel-card petrol-card glow-animation">
+                    <div class="fuel-icon">⛽</div>
+                    <div class="fuel-info">
+                        <div class="fuel-type">Petrol</div>
+                        <div class="fuel-price-container">
+                            <div class="fuel-price" id="petrolPriceGov">₹104.21/L</div>
+                            <div class="price-change" id="petrolChange">
+                                <i class="fas fa-arrow-up"></i> ₹0.50
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="fuel-card cng-card glow-animation" style="animation-delay: 0.2s">
+                    <div class="fuel-icon">⚡</div>
+                    <div class="fuel-info">
+                        <div class="fuel-type">CNG</div>
+                        <div class="fuel-price-container">
+                            <div class="fuel-price" id="cngPriceGov">₹73.50/kg</div>
+                            <div class="price-change" id="cngChange">
+                                <i class="fas fa-arrow-up"></i> ₹0.30
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="fuel-card diesel-card glow-animation" style="animation-delay: 0.4s">
+                    <div class="fuel-icon">⛽</div>
+                    <div class="fuel-info">
+                        <div class="fuel-type">Diesel</div>
+                        <div class="fuel-price-container">
+                            <div class="fuel-price" id="dieselPriceGov">₹92.15/L</div>
+                            <div class="price-change" id="dieselChange">
+                                <i class="fas fa-arrow-down"></i> ₹0.20
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Content - YOUR REQUESTED LAYOUT -->
+        <main class="rates-app-new-layout">
+            <!-- TOP ROW: 4 Vehicles in 2x2 Grid -->
+            <div class="vehicles-grid-section">
+                <h3 class="section-subtitle">🚕 Transport Fare Structure</h3>
+                <p class="muted">Official per-kilometer rates for different vehicle types</p>
+                
+                <div class="vehicles-grid-2x2">
+                    <!-- Row 1: Taxi and Auto -->
+                    <div class="vehicles-row">
+                        <!-- Taxi Card -->
+                        <div class="vehicle-card taxi-card hover-grow" id="taxiCard">
+                            <div class="vehicle-header">
+                                <div class="vehicle-icon-wrapper">
+                                    <span class="vehicle-icon">🚖</span>
+                                    <div class="badge official">Official</div>
+                                </div>
+                                <h4>Taxi (Kaali-Peeli)</h4>
+                                <div class="popular-tag" id="taxiPopular">
+                                    <i class="fas fa-fire"></i> Popular
+                                </div>
+                            </div>
+                            <div class="rate-details">
+                                <div class="rate-item">
+                                    <span class="rate-label">
+                                        <i class="fas fa-flag"></i> Flag-down (First 1.5km)
+                                    </span>
+                                    <span class="rate-value" id="taxiBase">₹30</span>
+                                </div>
+                                <div class="rate-item">
+                                    <span class="rate-label">
+                                        <i class="fas fa-road"></i> Per Km (After 1.5km)
+                                    </span>
+                                    <span class="rate-value" id="taxiPerKm">₹16</span>
+                                </div>
+                                <div class="rate-item">
+                                    <span class="rate-label">
+                                        <i class="fas fa-moon"></i> Night Charges (11PM-5AM)
+                                    </span>
+                                    <span class="rate-value badge-night" id="taxiNight">+25%</span>
+                                </div>
+                                <div class="rate-item">
+                                    <span class="rate-label">
+                                        <i class="fas fa-clock"></i> Waiting Charges
+                                    </span>
+                                    <span class="rate-value" id="taxiWaiting">₹1.5/min</span>
+                                </div>
+                            </div>
+                            <div class="rate-footer">
+                                <div class="rate-update">
+                                    <i class="fas fa-history"></i>
+                                    <small>Last revised: <span id="taxiUpdate">Dec 2023</span></small>
+                                </div>
+                                <button class="details-btn" data-vehicle="taxi">
+                                    <i class="fas fa-info-circle"></i> Details
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Auto Rickshaw Card -->
+                        <div class="vehicle-card auto-card hover-grow" id="rickshawCard">
+                            <div class="vehicle-header">
+                                <div class="vehicle-icon-wrapper">
+                                    <span class="vehicle-icon">🛺</span>
+                                    <div class="badge economical">Economical</div>
+                                </div>
+                                <h4>Auto Rickshaw</h4>
+                            </div>
+                            <div class="rate-details">
+                                <div class="rate-item">
+                                    <span class="rate-label">
+                                        <i class="fas fa-tachometer-alt"></i> Minimum Fare (First 1.6km)
+                                    </span>
+                                    <span class="rate-value" id="autoBase">₹22</span>
+                                </div>
+                                <div class="rate-item">
+                                    <span class="rate-label">
+                                        <i class="fas fa-road"></i> Per Km (After 1.6km)
+                                    </span>
+                                    <span class="rate-value" id="autoPerKm">₹12.75</span>
+                                </div>
+                                <div class="rate-item">
+                                    <span class="rate-label">
+                                        <i class="fas fa-moon"></i> Night Charges (12AM-5AM)
+                                    </span>
+                                    <span class="rate-value badge-night" id="autoNight">+20%</span>
+                                </div>
+                                <div class="rate-item">
+                                    <span class="rate-label">
+                                        <i class="fas fa-suitcase"></i> Luggage Charges
+                                    </span>
+                                    <span class="rate-value" id="autoLuggage">₹10 extra</span>
+                                </div>
+                            </div>
+                            <div class="rate-footer">
+                                <div class="rate-update">
+                                    <i class="fas fa-history"></i>
+                                    <small>Last revised: <span id="autoUpdate">Jan 2024</span></small>
+                                </div>
+                                <button class="details-btn" data-vehicle="auto">
+                                    <i class="fas fa-info-circle"></i> Details
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Row 2: App Taxi and Bus -->
+                    <div class="vehicles-row">
+                        <!-- App-based Taxi Card -->
+                        <div class="vehicle-card app-taxi-card hover-grow" id="appTaxiCard">
+                            <div class="vehicle-header">
+                                <div class="vehicle-icon-wrapper">
+                                    <span class="vehicle-icon">🚗</span>
+                                    <div class="badge premium">Premium</div>
+                                </div>
+                                <h4>App-based Taxi</h4>
+                                <div class="dynamic-tag" id="appDynamic">
+                                    <i class="fas fa-bolt"></i> Dynamic
+                                </div>
+                            </div>
+                            <div class="rate-details">
+                                <div class="rate-item">
+                                    <span class="rate-label">
+                                        <i class="fas fa-home"></i> Base Fare
+                                    </span>
+                                    <span class="rate-value" id="appBase">₹40</span>
+                                </div>
+                                <div class="rate-item">
+                                    <span class="rate-label">
+                                        <i class="fas fa-road"></i> Per Km (Sedan)
+                                    </span>
+                                    <span class="rate-value" id="appPerKm">₹18</span>
+                                </div>
+                                <div class="rate-item">
+                                    <span class="rate-label">
+                                        <i class="fas fa-car"></i> Per Km (SUV/Premium)
+                                    </span>
+                                    <span class="rate-value" id="appSuvPerKm">₹24</span>
+                                </div>
+                                <div class="rate-item">
+                                    <span class="rate-label">
+                                        <i class="fas fa-chart-line"></i> Peak Hour Surcharge
+                                    </span>
+                                    <span class="rate-value badge-surge" id="appPeak">Up to 2x</span>
+                                </div>
+                            </div>
+                            <div class="rate-footer">
+                                <div class="rate-update">
+                                    <i class="fas fa-sync-alt"></i>
+                                    <small>Dynamic pricing based on demand</small>
+                                </div>
+                                <button class="details-btn" data-vehicle="appTaxi">
+                                    <i class="fas fa-info-circle"></i> Details
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Bus Card -->
+                        <div class="vehicle-card bus-card hover-grow" id="busCard">
+                            <div class="vehicle-header">
+                                <div class="vehicle-icon-wrapper">
+                                    <span class="vehicle-icon">🚌</span>
+                                    <div class="badge affordable">Affordable</div>
+                                </div>
+                                <h4>Public Bus</h4>
+                                <div class="concession-tag" id="busConcession">
+                                    <i class="fas fa-graduation-cap"></i> Student 50% off
+                                </div>
+                            </div>
+                            <div class="rate-details">
+                                <div class="rate-item">
+                                    <span class="rate-label">
+                                        <i class="fas fa-indian-rupee-sign"></i> Minimum Fare
+                                    </span>
+                                    <span class="rate-value" id="busMin">₹5</span>
+                                </div>
+                                <div class="rate-item">
+                                    <span class="rate-label">
+                                        <i class="fas fa-route"></i> Up to 5km
+                                    </span>
+                                    <span class="rate-value" id="bus5km">₹10</span>
+                                </div>
+                                <div class="rate-item">
+                                    <span class="rate-label">
+                                        <i class="fas fa-route"></i> Up to 10km
+                                    </span>
+                                    <span class="rate-value" id="bus10km">₹15</span>
+                                </div>
+                                <div class="rate-item">
+                                    <span class="rate-label">
+                                        <i class="fas fa-calendar-day"></i> Daily Pass
+                                    </span>
+                                    <span class="rate-value" id="busPass">₹50</span>
+                                </div>
+                            </div>
+                            <div class="rate-footer">
+                                <div class="rate-update">
+                                    <i class="fas fa-history"></i>
+                                    <small>Student concession: 50% off</small>
+                                </div>
+                                <button class="details-btn" data-vehicle="bus">
+                                    <i class="fas fa-info-circle"></i> Details
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- MIDDLE SECTION: Comparison and Notes -->
+            <div class="middle-section">
+                <!-- LEFT: Live Fare Comparison -->
+                <div class="comparison-section">
+                    <div class="section-header">
+                        <h3 class="section-subtitle">📊 Live Fare Comparison</h3>
+                        <p class="muted">Real-time cost comparison across transport modes</p>
+                        <div class="time-indicator">
+                            <i class="fas fa-clock"></i>
+                            <span>Live updates every 30 seconds</span>
+                        </div>
+                    </div>
+                    
+                    <div class="comparison-tool">
+                        <div class="input-group">
+                            <label for="compareDistance">
+                                <i class="fas fa-ruler"></i> Enter Distance (km):
+                            </label>
+                            <div class="input-with-slider">
+                                <input type="range" id="distanceSlider" min="1" max="50" step="0.5" value="5" class="distance-slider">
+                                <input type="number" id="compareDistance" min="1" max="50" step="0.5" value="5" class="distance-input">
+                                <span class="distance-unit">km</span>
+                            </div>
+                            <div class="slider-labels">
+                                <span>1km</span>
+                                <span>25km</span>
+                                <span>50km</span>
+                            </div>
+                            
+                            <!-- Quick Distance Buttons -->
+                            <div class="quick-distance-buttons">
+                                <button class="quick-btn" data-distance="1">1km</button>
+                                <button class="quick-btn" data-distance="5">5km</button>
+                                <button class="quick-btn" data-distance="10">10km</button>
+                                <button class="quick-btn" data-distance="25">25km</button>
+                                <button class="quick-btn" data-distance="50">50km</button>
+                            </div>
+                        </div>
+                        
+                        <div class="comparison-results" id="comparisonResults">
+                            <div class="comparison-header">
+                                <span>Transport Mode</span>
+                                <span>Estimated Fare</span>
+                                <span>Save</span>
+                            </div>
+                            <div class="comparison-row auto-row">
+                                <div class="mode-info">
+                                    <span class="mode-icon">🛺</span>
+                                    <span>Auto Rickshaw</span>
+                                </div>
+                                <div class="fare-amount" id="compareAuto">₹--</div>
+                                <button class="save-btn" data-mode="auto">
+                                    <i class="far fa-bookmark"></i>
+                                </button>
+                            </div>
+                            <div class="comparison-row taxi-row">
+                                <div class="mode-info">
+                                    <span class="mode-icon">🚖</span>
+                                    <span>Taxi (Kaali-Peeli)</span>
+                                </div>
+                                <div class="fare-amount" id="compareTaxi">₹--</div>
+                                <button class="save-btn" data-mode="taxi">
+                                    <i class="far fa-bookmark"></i>
+                                </button>
+                            </div>
+                            <div class="comparison-row app-taxi-row">
+                                <div class="mode-info">
+                                    <span class="mode-icon">🚗</span>
+                                    <span>App-based Taxi</span>
+                                </div>
+                                <div class="fare-amount" id="compareAppTaxi">₹--</div>
+                                <button class="save-btn" data-mode="appTaxi">
+                                    <i class="far fa-bookmark"></i>
+                                </button>
+                            </div>
+                            <div class="comparison-row bus-row">
+                                <div class="mode-info">
+                                    <span class="mode-icon">🚌</span>
+                                    <span>Public Bus</span>
+                                </div>
+                                <div class="fare-amount" id="compareBus">₹--</div>
+                                <button class="save-btn" data-mode="bus">
+                                    <i class="far fa-bookmark"></i>
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="comparison-summary">
+                            <div class="summary-item">
+                                <span>Cheapest:</span>
+                                <span class="cheapest-mode" id="cheapestMode">--</span>
+                            </div>
+                            <div class="summary-item">
+                                <span>Fastest:</span>
+                                <span class="fastest-mode" id="fastestMode">--</span>
+                            </div>
+                            <div class="summary-item">
+                                <span>Savings vs Taxi:</span>
+                                <span class="savings-amount" id="savingsAmount">--</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+       
+</section>
+
+        <section id="calcFare" class="demo slide-in">
+            <h2 class="section-title">Fare Calculator</h2>
+            <p class="muted">Interactive calculator for estimating trip costs with live maps and multiple transport options.</p>
+            
+            <!-- FAR CALCULATOR CONTENT GOES HERE -->
+            <div class="fare-calculator-container">
+                <header class="fare-header">
+                    <h1>⚡ True Meter — Travel Assistant</h1>
+                    <p class="lead">Live location tracking, route visualization, and fare comparison across multiple transport modes</p>
+                </header>
+
+                <main class="app">
+                    <!-- LEFT: main controls and results -->
+                    <section class="card">
+                        <div class="controls">
+                            <div class="row">
+                                <div style="flex:1">
+                                    <label>Current Location</label>
+                                    <input id="currentLocationInput" type="text" placeholder="Detect or enter your current location manually">
+                                </div>
+                                <div style="width:132px; display:flex; align-items:center">
+                                    <button id="btnDetect">📍 Detect</button>
+                                </div>
+                            </div>
+
+                            <div class="search-container">
+                                <label>Destination</label>
+                                <input id="destinationInput" type="text" placeholder="Search for destination address or landmark">
+                                <div class="search-results" id="searchResults"></div>
+                            </div>
+
+                            <div class="controls-grid" style="margin-top:8px">
+                                <div>
+                                    <label>Fuel prices (you can update to current govt rates)</label>
+                                    <div style="display:flex; gap:8px">
+                                        <input id="petrolPrice" type="number" inputmode="numeric" step="0.1" value="100" title="₹ per litre">
+                                        <input id="cngPrice" type="number" inputmode="numeric" step="0.1" value="70" title="₹ per kg / equivalent">
+                                    </div>
+                                    <div class="muted hint">Defaults: Petrol ₹100/L, CNG ₹70/kg (change to match govt rates)</div>
+                                </div>
+                                <div>
+                                    <label>Traffic severity</label>
+                                    <input id="trafficSlider" class="traffic-slider" type="range" min="0" max="100" value="30">
+                                    <div class="muted hint">0 = free flow, 100 = gridlock</div>
+                                </div>
+                            </div>
+
+                            <div style="display:flex; gap:10px; margin-top:10px">
+                                <button id="btnCalculate" style="flex:1">🚀 Calculate</button>
+                                <button id="btnClear" style="flex:1; background:rgba(255,255,255,0.12); color:#fff">Clear</button>
+                            </div>
+
+                            <div style="margin-top:12px">
+                                <label>Distance override (if geocoding fails)</label>
+                                <input id="distanceOverride" type="number" step="0.1" placeholder="Distance in km (optional)">
+                                <div class="muted hint">If provided, app uses this distance instead of geocoded value.</div>
+                            </div>
+
+                            <div style="margin-top:12px">
+                                <label>Add Waypoints</label>
+                                <div class="row">
+                                    <input id="waypointInput" type="text" placeholder="Add intermediate stop">
+                                    <button id="btnAddWaypoint" style="width:100px">Add</button>
+                                </div>
+                                <div class="waypoint-list" id="waypointList"></div>
+                            </div>
+
+                            <hr style="border:none; height:12px; background:transparent">
+
+                            <div>
+                                <label>Transport options (click to select)</label>
+                                <div class="transports" id="transportsList">
+                                    <!-- Cards generated by JS -->
+                                </div>
+                            </div>
+
+                        </div>
+                    </section>
+
+                    <!-- RIGHT: map & results -->
+                    <aside class="card">
+                        <div>
+                            <label>Route Map</label>
+                            <div class="mapBox">
+                                <div id="map"></div>
+                            </div>
+                            <div class="route-controls">
+                                <button id="btnStartAnimation">▶️ Start Animation</button>
+                                <button id="btnStopAnimation">⏹️ Stop</button>
+                                <button id="btnSaveRoute">💾 Save Route</button>
+                            </div>
+                        </div>
+
+                        <hr style="margin:12px 0; border:none; height:8px; background:transparent">
+
+                        <div>
+                            <label>Summary</label>
+                            <div class="result-grid" id="summaryGrid">
+                                <!-- result rows -->
+                            </div>
+                        </div>
+
+                        <hr style="margin:12px 0; border:none; height:8px; background:transparent">
+
+                        <div>
+                            <label>Best value suggestion</label>
+                            <div id="bestBox" class="result" style="margin-top:8px">
+                                <div>
+                                    <div id="bestName" style="font-weight:700">--</div>
+                                    <div class="muted">Reasoning: price vs time</div>
+                                </div>
+                                <div class="right">
+                                    <div id="bestFare" class="tk">--</div>
+                                    <div class="muted">ETA: <span id="bestETA">--</span></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <hr style="margin:12px 0; border:none; height:8px; background:transparent">
+
+                        <div>
+                            <label>Route Information</label>
+                            <div class="muted" id="metaBox">No route yet</div>
+                        </div>
+                    </aside>
+                </main>
+
+                <footer class="fare-footer">
+                    <div class="muted">Built for demo — uses browser geolocation and OpenStreetMap for routing. Distances are road-estimate.</div>
+                </footer>
+            </div>
+            <!-- END OF FARE CALCULATOR CONTENT -->
+        </section>
+
+        <section id="whyChoose" class="demo slide-in">
+            <h2 class="section-title">Why Choose True Meter?</h2>
+            <p class="muted">Learn about our accuracy and transparency benefits.</p>
+        </section>
+
+        <section id="howWorks" class="demo slide-in">
+            <h2 class="section-title">How It Works</h2>
+            <p class="muted">Detailed explanation of our algorithms and technology.</p>
+        </section>
+
+        <section id="safetyTips" class="demo slide-in">
+            <h2 class="section-title">Safety Tips</h2>
+            <p class="muted">Important guidelines for safe and fair travel.</p>
+        </section>
+
+        <section id="about" class="demo slide-in">
+            <h2 class="section-title">ABOUT</h2>
+            <p class="muted">About True Meter and our mission.</p>
+        </section>
+    </main>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="script.js"></script>
+    <script src="calculator.js"></script>
+    <script src="government-rates.js"></script>
+</body>
+</html>
